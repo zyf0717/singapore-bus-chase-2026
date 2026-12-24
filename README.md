@@ -19,6 +19,19 @@ The reconstruction follows mapped roads where the published route is clear. Dash
 
 The model treats the four reported times as fixed and assumes constant speed between consecutive events. It estimates position by distance along the route. The first time marks the call, and the model uses 21:10 as the endpoint. No vehicle GPS data was available. Timing uncertainty is greatest during the 98 minutes between 19:08 and 20:46.
 
+## Embed the map
+
+[Preview the embed](https://yifei.sg/singapore-bus-chase-2026/?embed=1) or copy this HTML. The wrapper sizes the iframe to its column. The embed includes the legend, interactive map and timeline. Event positions are approximate and intermediate times are estimates.
+
+```html
+<div style="container-type:inline-size;max-width:1600px">
+  <iframe src="https://yifei.sg/singapore-bus-chase-2026/?embed=1"
+    title="Singapore bus chase, 23 December 2026 — reconstructed route and estimated positions"
+    loading="lazy"
+    style="display:block;width:100%;height:calc(52.25cqw + 268px);border:0"></iframe>
+</div>
+```
+
 ## Files
 
 - [PNG](singapore-route.png) — 4800 × 3489 overview with event annotations.
