@@ -2,7 +2,7 @@
 
 [Explore the interactive map](https://yifei.sg/singapore-bus-chase-2026/)
 
-This independent reconstruction follows the bus across Singapore from the PIE near Bukit Timah to Changi, Tuas and the BKE near Mandai. Select a numbered event on the map to jump to its reported time and see its approximate coordinates. Move the slider to explore the route minute by minute. When zoomed in, select Fit to restore the event labels.
+This independent reconstruction follows the bus across Singapore from the PIE near Bukit Timah to Changi, Tuas and the BKE near Mandai. Select a numbered event on the map to jump to its reported time and see its approximate coordinates. Move the slider to explore the route minute by minute. Pinch to zoom or use Ctrl/⌘ with the mouse wheel. The full map shows all four event labels.
 
 **All positions are approximate.** The [Singapore Police Force map published by AsiaOne](https://media.asiaone.com/sites/default/files/inline-images/Police%20bus%20chase%20map_0.png) gives four event times in Singapore time (UTC+8).
 
