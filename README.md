@@ -1,6 +1,6 @@
 # Singapore bus chase · 23 December 2026
 
-[Explore the interactive map](https://zyf0717.github.io/singapore-bus-chase-2026/)
+[Explore the interactive map](https://yifei.sg/singapore-bus-chase-2026/)
 
 This independent reconstruction follows the bus across Singapore from the PIE near Bukit Timah to Changi, Tuas and the BKE near Mandai. Move the slider to inspect an estimated position each minute. Select a waypoint to see its coordinates.
 
