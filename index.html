@@ -38,6 +38,16 @@ h1{font-size:min(6.8vw,26px)}
 @media print{.interactive,#spot{display:none!important}body{background:white}main{break-inside:avoid}*{print-color-adjust:exact}@page{size:A3 landscape;margin:10mm}}
 nav{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:14px 3%;background:#f0f4f5;font-size:15px}
 nav a{font-weight:600}
+@media(max-width:1023px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ nav strong{grid-row:1}
+ nav a:not([download]){grid-area:1/2/2/4;justify-self:end;padding:8px 0}
+ nav a[download]{text-transform:capitalize;text-align:center;background:white;border:1px solid #b8cbd3;border-radius:6px;padding:8px 0;font-size:14px;text-decoration:none}
+ nav a[download]:is(:hover,:focus-visible){background:#e4eff4}
+ nav a[download] span{display:none}
+ nav a[download] small{display:block;font-size:12px;font-weight:400;color:#416072}
+}
+@media(min-width:1024px){nav a[download] small{font:inherit}nav a[download] small::before{content:"("}nav a[download] small::after{content:")"}}
 </style></head>
 <body><main>
 <header><div><div class="kicker">SINGAPORE &nbsp; / &nbsp; 23 DEC 2026 &nbsp; / &nbsp; SGT (UTC+8)</div><h1>Reconstructing the bus route</h1></div>
@@ -62,10 +72,10 @@ nav a{font-weight:600}
 </section>
 <nav class="interactive" aria-label="Map downloads and source">
 <strong>Downloads</strong>
-<a download href="singapore-route.png">High-resolution map (PNG)</a>
-<a download href="route-by-minute.csv">Minute-by-minute positions (CSV)</a>
-<a download href="route.geojson">Route and waypoints (GeoJSON)</a>
-<a href="https://github.com/zyf0717/singapore-bus-chase-2026">View on GitHub ↗</a>
+<a download href="singapore-route.png"><span>High-resolution </span>map <small>PNG</small></a>
+<a download href="route-by-minute.csv"><span>Minute-by-minute </span>positions <small>CSV</small></a>
+<a download href="route.geojson">Route<span> and waypoints</span> <small>GeoJSON</small></a>
+<a href="https://github.com/zyf0717/singapore-bus-chase-2026">View on GitHub ↗&#xFE0E;</a>
 </nav>
 <details class="interactive"><summary>Waypoint coordinates</summary>
 <p class="hint">Select a time to locate a waypoint. Times are rounded to the nearest minute. The slider uses whole minutes, so its position can differ slightly from the waypoint. All coordinates use WGS84.</p>
