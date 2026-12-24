@@ -16,10 +16,9 @@ h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,48px);line-height:1.12;letter-spaci
 .detail,.zoom .overview,.static .interactive,.static #spot{display:none}.zoom .detail{display:inline}
 #zoom{position:absolute;top:10px;left:10px;display:flex;gap:4px}
 button,a,input{font:inherit}button{border-radius:6px;background:white;color:#142e42;cursor:pointer;padding:7px 14px;border:1px solid #b8cbd3;font-weight:600}button:hover,button:focus-visible{background:#e4eff4}a{color:#145497;text-underline-offset:3px}#zoom button{min-width:36px;padding:5px 10px;font-size:16px}
-#scrub{background:#142e42;color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 18px;padding-block:15px}
+#scrub{background:#142e42;color:white;display:grid;gap:12px;padding-block:15px}
 #status{font-size:17px;display:flex;gap:7px 17px;align-items:center;flex-wrap:wrap}#readTime{font-size:24px}#position{color:#bce6fa;font:16px monospace}
-#timeline{display:flex;align-items:center;gap:16px;grid-column:1/-1}input{width:100%;accent-color:#f5b454;margin:0;cursor:pointer}
-#controls{display:flex;gap:5px}#controls button{color:white;background:#25455f;border-color:#5c7587;min-width:42px}#controls button:hover{background:#406686}
+#timeline{display:flex;align-items:center;gap:16px}input{width:100%;accent-color:#f5b454;margin:0;cursor:pointer}
 #events{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-bottom:13px}
 .event{background:white;border:0;border-radius:0;border-left:2px solid #c3d1d7;padding:0 0 0 15px;text-align:left;font-weight:400}
 .event strong,.event span{display:block} .event strong{font-size:20px}.event b{display:inline-grid;place-items:center;background:#142e42;color:white;border-radius:50%;width:25px;height:25px;margin-right:9px;font-size:15px;vertical-align:2px}
@@ -28,7 +27,7 @@ button,a,input{font:inherit}button{border-radius:6px;background:white;color:#142
 details{border-top:1px solid #ccdae0;padding:18px 3%}summary{cursor:pointer;font-size:20px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #dfe6ea}th{background:#eef3f5}td button{padding:4px 10px;white-space:nowrap}td a{white-space:nowrap}.scroll{overflow:auto}
 footer{padding-block:13px 20px;color:#416072;background:#f0f4f5;font-size:14px}footer a{color:inherit}
 .static .interactive{display:none!important}.static header{padding-block:30px}.static #method{font-size:18px}.static .legend{font-size:17px}.static footer{font-size:16px}
-@media(max-width:850px){#events{grid-template-columns:1fr 1fr}#scrub{grid-template-columns:1fr}#controls{grid-row:3;justify-content:center}#status{font-size:15px}header{padding:15px 3%}.legend{font-size:13px}.event strong,.event span{font-size:16px}.event small{font-size:14px}#method{font-size:14px}#zoom button{min-width:29px;padding:2px 7px}#zoom{top:5px;left:5px}}
+@media(max-width:850px){#events{grid-template-columns:1fr 1fr}#status{font-size:15px}header{padding:15px 3%}.legend{font-size:13px}.event strong,.event span{font-size:16px}.event small{font-size:14px}#method{font-size:14px}#zoom button{min-width:29px;padding:2px 7px}#zoom{top:5px;left:5px}}
 @media(max-width:520px){#events{gap:16px 8px}.event{padding-left:7px}.event b{width:19px;height:19px;font-size:12px;margin-right:5px}
 .kicker{font-size:min(3.4vw,14px);letter-spacing:.08em}
 h1{font-size:min(6.8vw,26px)}
@@ -56,7 +55,6 @@ nav a{font-weight:600}
 <div id="zoom" class="interactive"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button id="reset">Fit</button></div></div>
 <section id="scrub" class="interactive">
 <div id="status" aria-live="polite"><strong id="readTime"></strong><span id="place"></span><a target="_blank" rel="noopener" id="position"></a></div>
-<div id="controls"><button id="prev" aria-label="Previous minute">−1 min</button><button id="next" aria-label="Next minute">+1 min</button></div>
 <div id="timeline"><span>18:52</span><input type="range" aria-label="Minutes since 18:52 Singapore time" id="minute" value="0" min="0" max="138" step="1"><span>21:10</span></div>
 </section>
 <section id="events">
@@ -111,14 +109,10 @@ function show(m,w){
  $('place').textContent=(w?w.name:(r.event?r.where:'Nearest waypoint · '+r.where))+(p.geometry==='uncertain loop'?' · uncertain turns':'')
  $('position').textContent=coord(p)+' ↗'
  $('position').href=url(p)
- $('prev').disabled=m===0
- $('next').disabled=m===138
  if(z>1){[cx,cy]=selected.xy}
  draw()
 }
 slider.oninput=()=>show(+slider.value)
-$('prev').onclick=()=>show(Math.max(0,+slider.value-1))
-$('next').onclick=()=>show(Math.min(138,+slider.value+1))
 function zoom(factor,anchor=selected.xy,target=anchor){
  const old=z; z=Math.min(12,Math.max(1,z*factor))
  cx=anchor[0]+(cx-target[0])*old/z
