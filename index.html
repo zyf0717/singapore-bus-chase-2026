@@ -19,7 +19,9 @@ h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,48px);line-height:1.12;letter-spaci
 .detail,.zoom .overview,.static .interactive,.static #spot{display:none}.zoom .detail{display:inline}
 button,a,input{font:inherit}button{border-radius:6px;background:white;color:#142e42;cursor:pointer;padding:7px 14px;border:1px solid #b8cbd3;font-weight:600}button:hover,button:focus-visible{background:#e4eff4}a{color:#145497;text-underline-offset:3px}
 #scrub{background:#142e42;color:white;display:grid;gap:12px;padding-block:15px}
-#status{font-size:17px;display:flex;gap:7px 17px;align-items:center;flex-wrap:wrap}#readTime{font-size:24px}#position{color:#bce6fa;font:13px monospace;white-space:nowrap}
+#status{font-size:17px;display:grid;grid-template-columns:10em 1fr auto;gap:17px;align-items:center}
+#place{display:grid}#description{font-weight:600}#locationName{color:#d2e5ee}
+#readTime{font-size:24px}#position{color:#bce6fa;font:13px monospace;white-space:nowrap}
 #timeline{display:flex;align-items:center;gap:16px}input{width:100%;accent-color:#f5b454;margin:0;cursor:pointer}
 #events{position:absolute;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1600/836;container-type:inline-size;pointer-events:none}
 .event{position:absolute;left:calc(var(--x) - 12px);top:calc(var(--y) - 12px);width:24px;height:24px;border:0;padding:0;pointer-events:auto;border-radius:50%;background:transparent}
@@ -59,7 +61,7 @@ details{border-top:1px solid #ccdae0;padding:18px 3%}summary{cursor:pointer;font
 footer{padding-block:13px 20px;color:#416072;background:#f0f4f5;font-size:14px}footer a{color:inherit}
 .static .interactive{display:none!important}.static header{padding-block:30px}.static #method{font-size:18px}.static .legend{font-size:17px}.static footer{font-size:16px}
 @media(max-width:850px){
-#status{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:15px}
+#status{grid-template-columns:1fr auto;gap:4px;font-size:15px}
 #place{grid-row:2;grid-column:1/-1}
 header{padding:15px 3%}.legend{font-size:13px}#method{font-size:14px}}
 @media(max-width:520px){
@@ -68,7 +70,7 @@ h1{font-size:min(6.8vw,26px)}
 .legend{width:100%;justify-content:space-between;gap:4px;font-size:min(3.2vw,13px)}
 .legend span{gap:4px}.line{width:min(3.5vw,16px)}#dash{width:16px}
 #timeline{font-size:14px}
-#readTime{font-size:19px}#position{font-size:12px}#place{min-height:2lh;font-size:14px;text-wrap:balance}}
+#readTime{font-size:19px}#position{font-size:12px}#place{font-size:14px}}
 @media print{.interactive,#spot{display:none!important}body{background:white}main{break-inside:avoid}*{print-color-adjust:exact}@page{size:A3 landscape;margin:10mm}}
 nav{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:14px 3%;background:#f0f4f5;font-size:15px}
 nav a{font-weight:600}
@@ -92,9 +94,9 @@ nav a{font-weight:600}
 .embed #scrub{padding-block:10px;gap:7px}
 @media(max-width:1150px){
  .embed #frame{min-height:calc(52.25vw + 110px)}
- .embed #status{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:14px}
+ .embed #status{grid-template-columns:1fr auto;gap:2px;font-size:14px}
  .embed #readTime{font-size:18px}
- .embed #place{grid-row:2;grid-column:1/-1;min-height:2lh}
+ .embed #place{grid-row:2;grid-column:1/-1}
  .embed #timeline{font-size:14px}
 }
 </style></head>
@@ -105,14 +107,14 @@ nav a{font-weight:600}
 <path d="M738 399L651 332 M1104 500V398 M993 502L888 526 M668 155L507 182"/>
 </g></svg>
 <div id="events" role="group" aria-label="Reported events">
-<button class="event" data-i="0"><b>1</b><span class="callout"><strong>18:52</strong>First 999 call<small>PIE Exit 24 near the BKE</small></span></button>
-<button class="event" data-i="2"><b>2</b><span class="callout"><strong>About 19:08</strong>Police began following<small>PIE · Before Paya Lebar Rd</small></span></button>
-<button class="event" data-i="26"><b>3</b><span class="callout"><strong>About 20:46</strong>Collisions reported<small>CTE · Moulmein to Jln Bahagia</small></span></button>
-<button class="event" data-i="32"><b>4</b><span class="callout"><strong>By 21:10</strong>Bus stopped<small>BKE near the Mandai exit</small></span></button>
+<button class="event" data-i="0"><b>1</b><span class="callout"><strong>18:52</strong>First 999 call<small>PIE, Exit 24 near the BKE</small></span></button>
+<button class="event" data-i="2"><b>2</b><span class="callout"><strong>About 19:08</strong>Police began following<small>PIE, before Paya Lebar Rd</small></span></button>
+<button class="event" data-i="26"><b>3</b><span class="callout"><strong>About 20:46</strong>Collisions reported<small>CTE, Moulmein to Jln Bahagia</small></span></button>
+<button class="event" data-i="32"><b>4</b><span class="callout"><strong>By 21:10</strong>Bus stopped<small>BKE, near the Mandai exit</small></span></button>
 </div>
 </div>
 <section id="scrub" class="interactive">
-<div id="status" aria-live="polite"><strong id="readTime"></strong><span id="place"></span><a target="_blank" rel="noopener" id="position" title="Open approximate position in Google Maps"></a></div>
+<div id="status" aria-live="polite"><strong id="readTime"></strong><span id="place"><span id="description"></span><span id="locationName"></span></span><a target="_blank" rel="noopener" id="position" title="Open approximate position in Google Maps"></a></div>
 <div id="timeline"><span>18:52</span><input type="range" aria-label="Minutes since 18:52 Singapore time" id="minute" value="0" min="0" max="138" step="1"><span>21:10</span></div>
 </section>
 <section id="method">
@@ -148,12 +150,13 @@ const svg=$('chart'),slider=$('minute'), spot=document.createElementNS(svg.names
 spot.id='spot'
 spot.innerHTML='<circle r="20" fill="#ffcb50" stroke="#142e42" stroke-width="2.5" fill-opacity=".52"/><circle r="8" fill="#142e42" stroke="#fff" stroke-width="3"/>'
 svg.append(spot)
+const locationText=name=>name.replace(' • ', ', ')
 const frame=$('frame')
 let tap=null
 const events=Array.from(document.querySelectorAll('.event'),button=>{
  const point=points.find(p=>p.i===+button.dataset.i)
  button.querySelector('strong').dataset.number=button.querySelector('b').textContent
- button.setAttribute('aria-label',point.time+' · '+point.event+' · '+point.name)
+ button.setAttribute('aria-label',point.time+', '+point.event+', '+locationText(point.name))
  button.onclick=e=>{
   if(!e.detail||tap)show(point.m)
  }
@@ -195,8 +198,9 @@ function show(m,w){
  selected=w?{xy:[(w.lon-103.598)*3846,(1.453-w.lat)*3821]}:r
  const p=w||r
  $('readTime').textContent=(w?w.time:({reported:'',around:'≈ ',by:'by ',estimated:'~ '}[r.timing]+r.time))+' SGT'
- const place=r.event?r.event+' · '+r.where:w?.name||'Nearest waypoint · '+r.where
- $('place').textContent=place+(p.geometry==='uncertain loop'?' · uncertain turns':'')
+ const description=r.event||(w?'Estimated time':'Nearest waypoint')
+ $('description').textContent=description+(p.geometry==='uncertain loop'?', uncertain turns':'')
+ $('locationName').textContent=locationText(w?.name||r.where)
  $('position').textContent=coord(p)+' ↗\uFE0E'
  $('position').href=url(p)
  if(z>1){[cx,cy]=selected.xy}
@@ -242,7 +246,7 @@ frame.onpointerup=frame.onpointercancel=frame.onlostpointercapture=e=>{
 }
 for(const w of points){
  const tr=document.createElement('tr')
- tr.innerHTML='<td><button>'+w.time+'</button></td><td>'+w.name+'</td><td><a target="_blank" rel="noopener" href="'+url(w)+'">'+coord(w)+' ↗</a></td><td>'+(w.event||'Estimated time')+(w.geometry==='uncertain loop'?' · uncertain loop':'')+'</td>'
+ tr.innerHTML='<td><button>'+w.time+'</button></td><td>'+locationText(w.name)+'</td><td><a target="_blank" rel="noopener" href="'+url(w)+'">'+coord(w)+' ↗</a></td><td>'+(w.event||'Estimated time')+(w.geometry==='uncertain loop'?', uncertain loop':'')+'</td>'
  tr.querySelector('button').onclick=()=>{
   show(w.m,w)
   frame.scrollIntoView({block:'start'})
