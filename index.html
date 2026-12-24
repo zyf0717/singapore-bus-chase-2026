@@ -68,7 +68,7 @@ nav a{font-weight:600}
 <section id="method">
 <p><b>Dark labels show reported events. White labels show estimates.</b> All coordinates are approximate. The 98 minutes from 19:08 to 20:46 have no intermediate times on the police map.</p>
 <p>Estimates assume constant speed between consecutive reports, using distance along the reconstructed route and 21:10 as the endpoint. The turns around Kallang and Tuas are uncertain. The two AYE passes are offset for readability.</p>
-<p class="interactive hint">Drag the time slider or select an event. Zoom and drag the map to inspect the route. The coordinate link opens Google Maps. Times may be off by several minutes or more.</p>
+<p class="interactive hint">Drag the time slider or select an event. Pinch or use the + and − buttons to zoom. Drag the map to pan. The coordinate link opens Google Maps. Times may be off by several minutes or more.</p>
 </section>
 <nav class="interactive" aria-label="Map downloads and source">
 <strong>Downloads</strong>
@@ -119,10 +119,10 @@ function show(m,w){
 slider.oninput=()=>show(+slider.value)
 $('prev').onclick=()=>show(Math.max(0,+slider.value-1))
 $('next').onclick=()=>show(Math.min(138,+slider.value+1))
-function zoom(factor,anchor=selected.xy){
+function zoom(factor,anchor=selected.xy,target=anchor){
  const old=z; z=Math.min(12,Math.max(1,z*factor))
- cx=anchor[0]+(cx-anchor[0])*old/z
- cy=anchor[1]+(cy-anchor[1])*old/z
+ cx=anchor[0]+(cx-target[0])*old/z
+ cy=anchor[1]+(cy-target[1])*old/z
  draw()
 }
 $('plus').onclick=()=>zoom(1.55)
@@ -130,10 +130,31 @@ $('minus').onclick=()=>zoom(1/1.55,[cx,cy])
 $('reset').onclick=()=>{z=1;draw()}
 const local=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const pt=local(e);zoom(e.deltaY<0?1.22:1/1.22,[pt.x,pt.y])},{passive:false})
-let drag=null
-svg.onpointerdown=e=>{drag=local(e);svg.setPointerCapture(e.pointerId);svg.classList.add('grab')}
-svg.onpointermove=e=>{if(!drag)return;const pt=local(e);cx+=drag.x-pt.x;cy+=drag.y-pt.y;draw()}
-svg.onlostpointercapture=()=>{drag=null;svg.classList.remove('grab')}
+const pointers=new Map()
+function gesture(){
+ const [a,b=a]=pointers.values()
+ const center=local({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2})
+ const span=Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))
+ return {center:[center.x,center.y],span}
+}
+svg.onpointerdown=e=>{
+ if(pointers.size===2)return
+ svg.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,e)
+ svg.classList.add('grab')
+}
+svg.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return
+ const before=gesture()
+ pointers.set(e.pointerId,e)
+ const after=gesture()
+ // Keep the same map point under the moving midpoint, even during a pinch.
+ zoom(after.span/before.span,before.center,after.center)
+}
+svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=e=>{
+ pointers.delete(e.pointerId)
+ if(!pointers.size)svg.classList.remove('grab')
+}
 for(const w of points){
  const tr=document.createElement('tr')
  tr.innerHTML='<td><button data-i="'+w.i+'">'+w.time+'</button></td><td>'+w.name+'</td><td><a target="_blank" rel="noopener" href="'+url(w)+'">'+coord(w)+' ↗</a></td><td>'+(w.event||'Estimated time')+(w.geometry==='uncertain loop'?' · uncertain loop':'')+'</td>'
