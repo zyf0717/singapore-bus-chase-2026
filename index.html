@@ -28,8 +28,13 @@ button,a,input{font:inherit}button{border-radius:6px;background:white;color:#142
 details{border-top:1px solid #ccdae0;padding:18px 3%}summary{cursor:pointer;font-size:20px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #dfe6ea}th{background:#eef3f5}td button{padding:4px 10px;white-space:nowrap}td a{white-space:nowrap}.scroll{overflow:auto}
 footer{padding-block:13px 20px;color:#416072;background:#f0f4f5;font-size:14px}footer a{color:inherit}
 .static .interactive{display:none!important}.static header{padding-block:30px}.static #method{font-size:18px}.static .legend{font-size:17px}.static footer{font-size:16px}
-@media(max-width:850px){#events{grid-template-columns:1fr 1fr}#scrub{grid-template-columns:1fr}#controls{grid-row:3}#status{font-size:15px}header{padding:15px 3%}.legend{font-size:13px}.event strong,.event span{font-size:16px}.event small{font-size:14px}#method{font-size:14px}#zoom button{min-width:29px;padding:2px 7px}#zoom{top:5px;left:5px}}
-@media(max-width:520px){#events{gap:16px 8px}.event{padding-left:7px}.event b{width:19px;height:19px;font-size:12px;margin-right:5px}.legend{gap:5px 10px}.line{width:16px}#chart{min-height:245px;background:#d8eaf1}#timeline{font-size:14px}#status{display:grid;gap:4px}#readTime{font-size:19px}}
+@media(max-width:850px){#events{grid-template-columns:1fr 1fr}#scrub{grid-template-columns:1fr}#controls{grid-row:3;justify-content:center}#status{font-size:15px}header{padding:15px 3%}.legend{font-size:13px}.event strong,.event span{font-size:16px}.event small{font-size:14px}#method{font-size:14px}#zoom button{min-width:29px;padding:2px 7px}#zoom{top:5px;left:5px}}
+@media(max-width:520px){#events{gap:16px 8px}.event{padding-left:7px}.event b{width:19px;height:19px;font-size:12px;margin-right:5px}
+.kicker{font-size:min(3.4vw,14px);letter-spacing:.08em}
+h1{font-size:min(6.8vw,26px)}
+.legend{width:100%;justify-content:space-between;gap:4px;font-size:min(3.2vw,13px)}
+.legend span{gap:4px}.line{width:min(3.5vw,16px)}#dash{width:16px}
+#chart{min-height:245px;background:#d8eaf1}#timeline{font-size:14px}#status{display:grid;gap:4px}#readTime{font-size:19px}}
 @media print{.interactive,#spot{display:none!important}body{background:white}main{break-inside:avoid}*{print-color-adjust:exact}@page{size:A3 landscape;margin:10mm}}
 nav{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:14px 3%;background:#f0f4f5;font-size:15px}
 nav a{font-weight:600}
